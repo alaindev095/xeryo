@@ -10,5 +10,9 @@
     "threads": "https://www.threads.com/@m.alain.250",
     "youtube": "https://youtube.com/umunara001",
     "github": "https://github.com/alaindev095"
-  }
+  },
+  "socialHidden": [
+    "linkedin",
+    "github"
+  ]
 }

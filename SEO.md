@@ -19,7 +19,7 @@ Nothing in this document claims the site has been submitted to or indexed by any
 | Semantic HTML | `header`, `nav`, `main`, `section`, `article`, `footer`; one `h1` per page (enforced by the build); logical h2/h3 order; descriptive link text; `lang="en"`. |
 | Crawlable content | All copy and links are in the HTML. Navigation, FAQ (`<details>`) and every internal link work without JavaScript. |
 | Open Graph and X card | Title, description, URL, `og:type=website`, absolute image URL, image size and alt text, `summary_large_image`. Image exists at `assets/images/xeryo-social-preview.png` (1200x630) and the build verifies it. |
-| Icons | `favicon.svg`, `favicon.ico` (16/32/48), Apple touch icon, 192 and 512 px icons, `site.webmanifest`. |
+| Icons | `favicon-v2.svg`, `favicon-v2.ico` (16/32/48), Apple touch icon, 192 and 512 px icons, `site.webmanifest`. |
 | Images | The only content images are decorative inline SVG (hidden from assistive tech). No stock photos; no lazy-loading is needed. Any future `<img>` without `alt` fails the build. |
 | Internal linking | Header, footer and in-page links connect Home, About, Ventures, Umunara Internship and Contact. Umunara Internship has a visible breadcrumb (Xeryo / Ventures / Umunara Internship). |
 | Language | English only. No `hreflang` tags until a real translation exists. |

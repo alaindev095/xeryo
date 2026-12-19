@@ -64,9 +64,9 @@
   color: inherit;
 }
 
-.wordmark-symbol {
-  width: 1.5rem;
-  height: 1.5rem;
+.wordmark-logo {
+  width: auto;
+  height: 1.75rem;
   flex: none;
 }
 

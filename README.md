@@ -33,7 +33,7 @@ xeryo/
 ├── assets/
 │   ├── images/xeryo-social-preview.png   1200x630 sharing image
 │   └── icons/                            logo, manifest and Apple icons
-├── favicon.svg, favicon.ico, site.webmanifest
+├── favicon-v2.svg, favicon-v2.ico (favicon.ico kept as fallback), site.webmanifest
 ├── robots.txt, sitemap.xml               Templates (see section 5)
 ├── site.config.json     The values you must provide (section 4)
 ├── scripts/build.mjs    Builds dist/ and validates it
@@ -169,7 +169,7 @@ After deploying, replace `YOUR_DOMAIN` below:
 
 ```bash
 # Status codes: expect 200 for pages, 404 for the missing path
-for p in / /about.html /ventures.html /umunara-internship.html /contact.html /robots.txt /sitemap.xml /favicon.ico /assets/images/xeryo-social-preview.png; do
+for p in / /about.html /ventures.html /umunara-internship.html /contact.html /robots.txt /sitemap.xml /favicon-v2.ico /assets/images/og-image-v2.png; do
   curl -s -o /dev/null -w "%{http_code}  $p\n" https://YOUR_DOMAIN$p; done
 curl -s -o /dev/null -w "%{http_code}  (should be 404)\n" https://YOUR_DOMAIN/not-a-page
 

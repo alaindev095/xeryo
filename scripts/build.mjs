@@ -14,10 +14,10 @@ const PREVIEW = FLAGS.has('--preview');
 const STRICT = FLAGS.has('--strict');
 
 const PAGES = ['index', 'about', 'ventures', 'umunara-internship', 'contact', '404'];
-const STATIC_FILES = ['favicon.svg', 'favicon.ico', 'site.webmanifest'];
+const STATIC_FILES = ['favicon-v2.svg', 'favicon-v2.ico', 'favicon.ico', 'site.webmanifest'];
 const STATIC_DIRS = ['css', 'js', 'assets'];
-const OG_IMAGE_PATH = '/assets/images/xeryo-social-preview.png';
-const LOGO_PATH = '/assets/icons/xeryo-logo-512.png';
+const OG_IMAGE_PATH = '/assets/images/og-image-v2.png';
+const LOGO_PATH = '/assets/icons/xeryo-logo-512-v2.png';
 const SOCIAL_LABELS = {
   linkedin: 'LinkedIn',
   x: 'X',
@@ -123,10 +123,14 @@ function includePartials(html, source) {
   return out;
 }
 
+// Profiles listed in "socialHidden" (site.config.json) stay configured but are not shown in the footer.
+const hiddenSocial = new Set((fileConfig.socialHidden || []).map((k) => String(k).toLowerCase()));
+const visibleSocial = Object.entries(config.social).filter(([key]) => !hiddenSocial.has(key));
+
 const flags = {
   APP: Boolean(config.appUrl),
   EMAIL: Boolean(config.contactEmail),
-  SOCIAL: Object.keys(config.social).length > 0,
+  SOCIAL: visibleSocial.length > 0,
 };
 
 function applyConditionals(html, source) {
@@ -141,7 +145,7 @@ function applyConditionals(html, source) {
   return out;
 }
 
-const socialLinks = Object.entries(config.social)
+const socialLinks = visibleSocial
   .map(([key, url]) => `<li><a href="${esc(url)}" rel="me noopener">${SOCIAL_LABELS[key]}</a></li>`)
   .join('\n            ');
 
@@ -191,6 +195,7 @@ function buildJsonLd(meta) {
     '@id': `${siteUrl}/#website`,
     url: `${siteUrl}/`,
     name: 'Xeryo',
+    alternateName: 'xeryo',
     inLanguage: 'en',
     publisher: { '@id': orgId },
   };
